@@ -151,7 +151,7 @@ const Signup = () => {
                         </CardHeader>
                         <CardContent>
                             <form onSubmit={handleSubmit} className="space-y-6">
-                                <div className="space-y-2">
+                                <div className="space-y-2 text-left">
                                     <Label htmlFor="email" className="text-sm font-medium text-slate-700">
                                         Email Address
                                     </Label>
@@ -169,7 +169,7 @@ const Signup = () => {
                                         />
                                     </div>
                                 </div>
-                                <div className="space-y-2">
+                                <div className="space-y-2 text-left">
                                     <Label htmlFor="password" className="text-sm font-medium text-slate-700">
                                         Password
                                     </Label>
@@ -195,7 +195,7 @@ const Signup = () => {
                                     </div>
                                     <p className="text-xs text-slate-500">Must be at least 8 characters long</p>
                                 </div>
-                                <div className="space-y-2">
+                                <div className="space-y-2 text-left">
                                     <Label htmlFor="confirmPassword" className="text-sm font-medium text-slate-700">
                                         Confirm Password
                                     </Label>
