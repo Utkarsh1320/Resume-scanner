@@ -18,7 +18,7 @@ export type AuthState = {
     loading: boolean;
     error: string | null;
     signupSuccess: boolean;
-    verificationSucess: boolean;
+    verificationSuccess: boolean;
     resendLoading: boolean;
     resendSuccess: boolean;
   };

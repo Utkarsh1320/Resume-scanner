@@ -144,7 +144,6 @@ const Signup = () => {
                     </Link>
                     <h1 className="text-3xl font-bold text-slate-800 mb-2">Create Account</h1>
                     <p className="text-slate-600">Start optimizing your resume with AI today</p>
-
                     <Card className="card-shadow-lg">
                         <CardHeader className="space-y-1">
                             <CardTitle className="text-2xl font-semibold text-center">Sign Up</CardTitle>

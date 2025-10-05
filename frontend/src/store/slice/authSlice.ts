@@ -12,7 +12,7 @@ const initialState: AuthState = {
     loading: false,
     error: null as string | null,
     signupSuccess: false,
-    verificationSucess: false,
+    verificationSuccess: false,
     resendLoading: false, 
     resendSuccess: false,
 }
@@ -150,7 +150,7 @@ const authSlice = createSlice({
             })
             .addCase(verifyEmail.fulfilled, (state) => {
                 state.loading = false;
-                state.verificationSucess = true;
+                state.verificationSuccess = true;
             })
             .addCase(verifyEmail.rejected, (state, action) => {
                 state.loading = false;
