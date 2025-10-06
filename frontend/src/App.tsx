@@ -6,6 +6,7 @@ import { store } from './store/store'
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import EmailVerification from './pages/EmailVerification';
+import ProtectedRoute from './components/ProtectedRoute';
 
 function App() {
 
@@ -19,6 +20,11 @@ function App() {
             <Route path='/signup' element={<Signup />} />
             <Route path='/verify-email' element={<EmailVerification />} />
           </Routes>
+          <Route path='/dashboard' element={
+            <ProtectedRoute>
+
+            </ProtectedRoute>
+          } />
         </BrowserRouter>
       </div>
     </Provider>
