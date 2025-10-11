@@ -1,10 +1,11 @@
+import Dashboardheader from "@/components/dashboard/Dashboardheader"
 
-const dashboard = () => {
+const Dashboard = () => {
     return (
-        <div>
-            <h1>Hello</h1>
+        <div className="space-y-6 animate-fadeInUp">
+            <Dashboardheader />
         </div>
     )
 }
 
-export default dashboard
+export default Dashboard

@@ -2,8 +2,22 @@ import { Button } from "@/components/ui/button"
 import { Link } from 'react-router-dom'
 import { Card, CardContent } from "@/components/ui/card"
 import { ArrowRight, BarChart3, Brain, CheckCircle, FileText, Target, Upload, Zap } from "lucide-react"
+import { useSelector, useDispatch } from 'react-redux'
+import type { RootState, AppDispatch } from '@/store/store'
+import { logoutUser } from '@/store/slice/authSlice'
 
-const landing = () => {
+const Landing = () => {
+    const isAuthenticated = useSelector((state: RootState) => state.auth.isAuthenticated);
+    const dispatch = useDispatch<AppDispatch>();
+
+    const handleLogout = async () => {
+        try {
+            await dispatch(logoutUser()).unwrap();
+        } catch (error) {
+            console.error('Logout failed:', error);
+        }
+    };
+
     const features = [
         {
             icon: Upload,
@@ -44,11 +58,21 @@ const landing = () => {
                         </div>
 
                         <div className="flex items-center space-x-4">
-                            <Link to="/login">
-                                <Button variant="ghost" className="font-medium">
-                                    Sign In
+                            {!isAuthenticated ? (
+                                <Link to="/login">
+                                    <Button variant="ghost" className="font-medium">
+                                        Sign In
+                                    </Button>
+                                </Link>
+                            ) : (
+                                <Button
+                                    variant="ghost"
+                                    className="font-medium"
+                                    onClick={handleLogout}
+                                >
+                                    Logout
                                 </Button>
-                            </Link>
+                            )}
                             <Link to="/signup">
                                 <Button className="bg-blue-600 hover:bg-blue-700 text-white font-medium">
                                     Get Started
@@ -250,4 +274,4 @@ const landing = () => {
     )
 }
 
-export default landing
+export default Landing
