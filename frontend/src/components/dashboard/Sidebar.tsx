@@ -1,12 +1,14 @@
-import { FileText, Upload, BarChart3, Settings, HelpCircle, Plus, X } from "lucide-react"
+import { FileText, BarChart3, Settings, HelpCircle, Plus, X } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useState } from "react"
+import { Link } from "react-router-dom"
 
 interface SidebarProps {
     onClose?: () => void;
+    onCreateResume?: () => void;
 }
 
-export function Sidebar({ onClose }: SidebarProps) {
+export function Sidebar({ onClose, onCreateResume }: SidebarProps) {
     const [activeTab, setActiveTab] = useState('dashboard');
 
     const handleTabClick = (tab: string) => {
@@ -14,6 +16,12 @@ export function Sidebar({ onClose }: SidebarProps) {
         // Close sidebar on mobile after navigation
         if (onClose) {
             onClose();
+        }
+    };
+
+    const handleCreateResume = () => {
+        if (onCreateResume) {
+            onCreateResume();
         }
     };
     return (
@@ -44,14 +52,14 @@ export function Sidebar({ onClose }: SidebarProps) {
                 <div className="mb-6 lg:mb-8">
                     <h3 className="text-xs lg:text-sm font-semibold text-slate-600 uppercase tracking-wide mb-3 lg:mb-4">Quick Actions</h3>
                     <div className="space-y-2 lg:space-y-3">
-                        <Button className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-medium shadow-md hover:shadow-lg transition-all duration-200 text-sm lg:text-base">
+                        <Button
+                            className="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-medium shadow-md hover:shadow-lg transition-all duration-200 text-sm lg:text-base"
+                            onClick={handleCreateResume}
+                        >
                             <Plus className="mr-2 h-3 w-3 lg:h-4 lg:w-4" />
-                            Create New Resume
+                            Tailor Resume
                         </Button>
-                        <Button variant="outline" className="w-full border-slate-300 text-slate-700 hover:bg-slate-50 hover:border-slate-400 transition-all duration-200 text-sm lg:text-base">
-                            <Upload className="mr-2 h-3 w-3 lg:h-4 lg:w-4" />
-                            Upload Resume
-                        </Button>
+
                     </div>
                 </div>
 
@@ -59,30 +67,34 @@ export function Sidebar({ onClose }: SidebarProps) {
                 <div className="mb-6 lg:mb-8">
                     <h3 className="text-xs lg:text-sm font-semibold text-slate-600 uppercase tracking-wide mb-3 lg:mb-4">Navigation</h3>
                     <nav className="space-y-1 lg:space-y-2">
-                        <Button
-                            variant="ghost"
-                            className={`w-full justify-start transition-all duration-200 text-sm lg:text-base ${activeTab === 'dashboard'
-                                ? 'bg-blue-50 text-blue-700 border-r-2 border-blue-600 font-semibold shadow-sm'
-                                : 'text-slate-700 hover:bg-blue-50 hover:text-blue-700 hover:translate-x-1'
-                                }`}
-                            onClick={() => handleTabClick('dashboard')}
-                        >
-                            <BarChart3 className={`mr-2 lg:mr-3 h-3 w-3 lg:h-4 lg:w-4 transition-transform duration-200 ${activeTab === 'dashboard' ? 'text-blue-600 scale-110' : ''
-                                }`} />
-                            Dashboard
-                        </Button>
-                        <Button
-                            variant="ghost"
-                            className={`w-full justify-start transition-all duration-200 text-sm lg:text-base ${activeTab === 'resumes'
-                                ? 'bg-blue-50 text-blue-700 border-r-2 border-blue-600 font-semibold shadow-sm'
-                                : 'text-slate-700 hover:bg-blue-50 hover:text-blue-700 hover:translate-x-1'
-                                }`}
-                            onClick={() => handleTabClick('resumes')}
-                        >
-                            <FileText className={`mr-2 lg:mr-3 h-3 w-3 lg:h-4 lg:w-4 transition-transform duration-200 ${activeTab === 'resumes' ? 'text-blue-600 scale-110' : ''
-                                }`} />
-                            My Resumes
-                        </Button>
+                        <Link to="/dashboard" className="block">
+                            <Button
+                                variant="ghost"
+                                className={`w-full justify-start transition-all duration-200 text-sm lg:text-base ${activeTab === 'dashboard'
+                                    ? 'bg-blue-50 text-blue-700 border-r-2 border-blue-600 font-semibold shadow-sm'
+                                    : 'text-slate-700 hover:bg-blue-50 hover:text-blue-700 hover:translate-x-1'
+                                    }`}
+                                onClick={() => handleTabClick('dashboard')}
+                            >
+                                <BarChart3 className={`mr-2 lg:mr-3 h-3 w-3 lg:h-4 lg:w-4 transition-transform duration-200 ${activeTab === 'dashboard' ? 'text-blue-600 scale-110' : ''
+                                    }`} />
+                                Dashboard
+                            </Button>
+                        </Link>
+                        <Link to="/dashboard/my-resumes" className="block">
+                            <Button
+                                variant="ghost"
+                                className={`w-full justify-start transition-all duration-200 text-sm lg:text-base ${activeTab === 'resumes'
+                                    ? 'bg-blue-50 text-blue-700 border-r-2 border-blue-600 font-semibold shadow-sm'
+                                    : 'text-slate-700 hover:bg-blue-50 hover:text-blue-700 hover:translate-x-1'
+                                    }`}
+                                onClick={() => handleTabClick('resumes')}
+                            >
+                                <FileText className={`mr-2 lg:mr-3 h-3 w-3 lg:h-4 lg:w-4 transition-transform duration-200 ${activeTab === 'resumes' ? 'text-blue-600 scale-110' : ''
+                                    }`} />
+                                My Resumes
+                            </Button>
+                        </Link>
                         <Button
                             variant="ghost"
                             className={`w-full justify-start transition-all duration-200 text-sm lg:text-base ${activeTab === 'settings'
