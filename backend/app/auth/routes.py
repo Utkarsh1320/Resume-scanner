@@ -26,6 +26,9 @@ async def verify_email_get(token: str):
 @router.post("/resend-verification")
 async def resend_verification_email(background_tasks: BackgroundTasks, request: EmailResendRequest ):
     return await UserService.resend_verification_email(background_tasks, request )
+@router.post("/logout")
+async def logout_user():
+    return await UserService.logout_user()
 @router.get("/test")
 async def test():
     return {"messages" : "test"}

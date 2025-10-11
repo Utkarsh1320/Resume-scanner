@@ -1,12 +1,15 @@
 import './App.css'
 import { Provider } from 'react-redux'
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import Landing from './pages/landing'
 import { store } from './store/store'
 import Login from './pages/Login';
 import Signup from './pages/Signup';
 import EmailVerification from './pages/EmailVerification';
 import ProtectedRoute from './components/ProtectedRoute';
+import Dashboard from './pages/dashboard';
+import DashboardOverview from './pages/DashboardOverview';
+import MyResumes from './pages/MyResumes';
 
 function App() {
 
@@ -19,12 +22,17 @@ function App() {
             <Route path='/login' element={<Login />} />
             <Route path='/signup' element={<Signup />} />
             <Route path='/verify-email' element={<EmailVerification />} />
+            <Route path='/dashboard' element={
+              <ProtectedRoute>
+                <Dashboard />
+              </ProtectedRoute>
+            }>
+              <Route index element={<DashboardOverview />} />
+              <Route path='my-resumes' element={<MyResumes />} />
+            </Route>
+            <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
-          <Route path='/dashboard' element={
-            <ProtectedRoute>
 
-            </ProtectedRoute>
-          } />
         </BrowserRouter>
       </div>
     </Provider>

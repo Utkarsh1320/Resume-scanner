@@ -150,3 +150,6 @@ async def resend_verification_email(background_tasks: BackgroundTasks, request: 
 # async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(security)):
 #     try:
 #         payload = jwt.decode(credentials.credentials, JWT_SECRET, algorithms=["HS256"]):
+
+async def logout_user():
+    return {"message" : "Logged out successfully"}

@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { clearError, loginUser } from "@/store/slice/authSlice";
 import type { AppDispatch, RootState } from "@/store/store";
-import { FileText, Mail, Lock, LogIn } from "lucide-react";
+import { FileText, Mail, Lock, LogIn, Eye } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux"
 import { Link, useNavigate } from "react-router";
@@ -21,6 +21,7 @@ const Login = () => {
         email: '',
         password: ''
     });
+    const [maskPassword, setMaskPassword] = useState<string>('password');
     useEffect(() => {
         if (isAuthenticated) {
             navigate('/dashboard');
@@ -57,6 +58,9 @@ const Login = () => {
             toast.error('Login failed. Please try again.');
         }
     };
+    const togglePasswordMask = (): void => {
+        setMaskPassword((prev) => prev === 'password' ? 'text' : 'password');
+    }
     return (
         <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 flex items-center justify-center p-4">
             <div className="w-full max-w-md">
@@ -113,13 +117,20 @@ const Login = () => {
                                     <Input
                                         id="password"
                                         name="password"
-                                        type="password"
+                                        type={maskPassword}
                                         value={formData.password}
                                         onChange={handleChange}
                                         placeholder="Enter your password"
                                         className="pl-10 h-12 rounded-lg border-slate-300 focus:border-blue-500 focus:ring-blue-500"
                                         required
                                     />
+                                    <button
+                                        type="button"
+                                        onClick={togglePasswordMask}
+                                        className="absolute right-3 top-1/2 transform -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                                    >
+                                        <Eye className="h-4 w-4" />
+                                    </button>
                                 </div>
                             </div>
 
