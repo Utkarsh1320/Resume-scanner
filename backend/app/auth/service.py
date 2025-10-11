@@ -3,7 +3,7 @@ from app.models import User, UserCreate, UserLogin, UserResponse, TokenResponse,
     EmailResendRequest
 from app.database import users_collection
 from app.auth.auth_utils import hash_password, verify_password, create_access_token, send_verification_email, \
-    verify_email as verify_email_util, resend_verification_email as resend_verification_email_util
+    verify_email as verify_email_util, resend_verification_email as resend_verification_email_util, logout_user as logout_user_util
 from datetime import datetime, timezone
 import secrets
 
@@ -61,4 +61,8 @@ class UserService:
     @staticmethod
     async def resend_verification_email(background_tasks: BackgroundTasks,  request: EmailResendRequest) -> dict[str, str]:
         return await resend_verification_email_util(background_tasks,request)
+    
+    @staticmethod
+    async def logout_user() -> dict[str, str]:
+        return await logout_user_util()
 

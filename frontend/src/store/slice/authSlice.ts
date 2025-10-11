@@ -88,7 +88,23 @@ export const verifyEmail = createAsyncThunk<
         }
     }
 );
-
+export const logoutUser = createAsyncThunk<
+    void,
+    void,
+    { rejectValue: string }
+>(
+    'auth/logout',
+    async (_, { rejectWithValue }) => {
+        try {
+            await axios.post(`${API}/auth/logout`);
+        } catch (error) {
+            if (axios.isAxiosError(error)) {
+                return rejectWithValue(error.response?.data?.detail || 'Logout failed');
+            }
+            return rejectWithValue('Logout failed');
+        }
+    }
+);
 
 const authSlice = createSlice({
     name: 'auth',
@@ -173,6 +189,23 @@ const authSlice = createSlice({
                 state.error = typeof action.payload === 'string'
                     ? action.payload
                     : 'Email verification failed';
+            })
+            // Logout
+            .addCase(logoutUser.pending, (state) => {
+                state.loading = true;
+                state.error = null;
+            })
+            .addCase(logoutUser.fulfilled, (state) => {
+                state.loading = false;
+                state.user = null;
+                state.token = null;
+                state.isAuthenticated = false;
+            })
+            .addCase(logoutUser.rejected, (state, action) => {
+                state.loading = false;
+                state.error = typeof action.payload === 'string'
+                    ? action.payload
+                    : 'Logout failed';
             });
     }
 });
