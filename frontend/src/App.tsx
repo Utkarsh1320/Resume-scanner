@@ -8,6 +8,8 @@ import Signup from './pages/Signup';
 import EmailVerification from './pages/EmailVerification';
 import ProtectedRoute from './components/ProtectedRoute';
 import Dashboard from './pages/dashboard';
+import DashboardOverview from './pages/DashboardOverview';
+import MyResumes from './pages/MyResumes';
 
 function App() {
 
@@ -24,7 +26,10 @@ function App() {
               <ProtectedRoute>
                 <Dashboard />
               </ProtectedRoute>
-            } />
+            }>
+              <Route index element={<DashboardOverview />} />
+              <Route path='my-resumes' element={<MyResumes />} />
+            </Route>
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
 
