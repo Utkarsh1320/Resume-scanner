@@ -6,7 +6,6 @@ import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import {
-    HelpCircle,
     Send,
     CheckCircle,
     AlertCircle,
@@ -14,9 +13,6 @@ import {
     Mail,
     Phone,
     Clock,
-    FileText,
-    Bug,
-    CircleQuestionMark
 } from "lucide-react"
 import type { HelpRequest } from "@/types/helpTypes"
 
@@ -87,26 +83,26 @@ const HelpAndSupport = () => {
         }
     };
 
-    const quickHelpItems = [
-        {
-            icon: FileText,
-            title: "Getting Started",
-            description: "Learn how to create and optimize your first resume",
-            action: "View Guide"
-        },
-        {
-            icon: Bug,
-            title: "Report a Bug",
-            description: "Found an issue? Let us know so we can fix it",
-            action: "Report Bug"
-        },
-        {
-            icon: CircleQuestionMark,
-            title: "FAQ",
-            description: "Find answers to commonly asked questions",
-            action: "Browse FAQ"
-        }
-    ];
+    // const quickHelpItems = [
+    //     {
+    //         icon: FileText,
+    //         title: "Getting Started",
+    //         description: "Learn how to create and optimize your first resume",
+    //         action: "View Guide"
+    //     },
+    //     {
+    //         icon: Bug,
+    //         title: "Report a Bug",
+    //         description: "Found an issue? Let us know so we can fix it",
+    //         action: "Report Bug"
+    //     },
+    //     {
+    //         icon: CircleQuestionMark,
+    //         title: "FAQ",
+    //         description: "Find answers to commonly asked questions",
+    //         action: "Browse FAQ"
+    //     }
+    // ];
 
     return (
         <div className="max-w-4xl mx-auto">
@@ -132,7 +128,7 @@ const HelpAndSupport = () => {
             )}
 
             {/* Quick Help Section */}
-            <div className="mb-8">
+            {/* <div className="mb-8">
                 <h2 className="text-xl font-semibold text-slate-800 mb-4">Quick Help</h2>
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     {quickHelpItems.map((item, index) => {
@@ -157,7 +153,7 @@ const HelpAndSupport = () => {
                         );
                     })}
                 </div>
-            </div>
+            </div> */}
 
             {/* Contact Information */}
             <div className="mb-8">
