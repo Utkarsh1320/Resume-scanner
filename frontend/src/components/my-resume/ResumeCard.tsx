@@ -2,7 +2,7 @@ import React from 'react'
 import { Card, CardContent, CardHeader, CardTitle, CardAction } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { Trash2, FileText, Building2, Briefcase } from 'lucide-react'
+import { Trash2, FileText, Building2 } from 'lucide-react'
 
 export interface ResumeData {
     id: string
