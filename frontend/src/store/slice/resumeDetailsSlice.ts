@@ -46,6 +46,7 @@ const initialState: ResumeDetailsState = {
   },
   error: null,
   success: false,
+  uploadedResumeId: null,
   existingResumes: [
     { id: 1, name: "Resume 1" },
     { id: 2, name: "Resume 2" },
@@ -128,6 +129,7 @@ const resumeDetailsSlice = createSlice({
       state.isModalOpen = false;
       state.error = null;
       state.success = false;
+      state.uploadedResumeId = null;
     },
     
     // Form data actions
@@ -178,6 +180,7 @@ const resumeDetailsSlice = createSlice({
         state.isUploading = false;
         state.success = true;
         state.error = null;
+        state.uploadedResumeId = action.payload.resumeId || null;
         // Optionally close modal on success
         // state.isModalOpen = false;
       })
@@ -191,7 +194,7 @@ const resumeDetailsSlice = createSlice({
       .addCase(fetchExistingResumes.fulfilled, (state, action) => {
         state.existingResumes = action.payload;
       })
-      .addCase(fetchExistingResumes.rejected, (state, action) => {
+      .addCase(fetchExistingResumes.rejected, (_state, action) => {
         // Keep existing resumes on error, just log the error
         console.error('Failed to fetch resumes:', action.payload);
       });

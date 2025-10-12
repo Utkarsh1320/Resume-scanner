@@ -13,6 +13,7 @@ export interface ResumeDetailsState {
   formData: ResumeFormData;
   error: string | null;
   success: boolean;
+  uploadedResumeId: string | null;
   existingResumes: Array<{ id: number; name: string }>;
 }
 

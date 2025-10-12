@@ -1,5 +1,6 @@
 import { useEffect } from "react"
 import { useDispatch, useSelector } from "react-redux"
+import { useNavigate } from "react-router-dom"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Label } from "@/components/ui/label"
@@ -27,12 +28,14 @@ interface ResumeDetailsUploadModalProps {
 
 export function ResumeDetailsUploadModal({ isOpen, onClose }: ResumeDetailsUploadModalProps) {
     const dispatch = useDispatch<AppDispatch>();
+    const navigate = useNavigate();
     const {
         isModalOpen,
         isUploading,
         formData,
         error,
         success,
+        uploadedResumeId,
         existingResumes
     } = useSelector((state: RootState) => state.resumeDetails);
 
@@ -50,14 +53,21 @@ export function ResumeDetailsUploadModal({ isOpen, onClose }: ResumeDetailsUploa
         }
     }, [isOpen, dispatch]);
 
-    // Handle successful upload
+    // Handle successful upload - Navigate to editor
     useEffect(() => {
-        if (success) {
-            dispatch(resetFormData());
-            dispatch(clearSuccess());
-            onClose();
+        if (success && uploadedResumeId) {
+            // Add small delay for user to see success message
+            const timer = setTimeout(() => {
+                dispatch(resetFormData());
+                dispatch(clearSuccess());
+                onClose();
+                // Navigate to resume editor with the uploaded resume ID
+                navigate(`/resume-editor/${uploadedResumeId}`);
+            }, 800);
+
+            return () => clearTimeout(timer);
         }
-    }, [success, dispatch, onClose]);
+    }, [success, uploadedResumeId, dispatch, onClose, navigate]);
 
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;

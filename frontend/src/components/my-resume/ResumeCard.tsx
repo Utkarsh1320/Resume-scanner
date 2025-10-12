@@ -2,7 +2,8 @@ import React from 'react'
 import { Card, CardContent, CardHeader, CardTitle, CardAction } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import { Trash2, FileText, Building2 } from 'lucide-react'
+import { Trash2, FileText, Building2, Edit } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 
 export interface ResumeData {
     id: string
@@ -21,6 +22,8 @@ interface ResumeCardProps {
 }
 
 const ResumeCard: React.FC<ResumeCardProps> = ({ resume, onStatusChange, onDelete }) => {
+    const navigate = useNavigate();
+
     const getStatusColor = (status: string) => {
         switch (status) {
             case 'applied':
@@ -77,14 +80,24 @@ const ResumeCard: React.FC<ResumeCardProps> = ({ resume, onStatusChange, onDelet
                     </div>
 
                     <CardAction>
-                        <Button
-                            variant="ghost"
-                            size="sm"
-                            onClick={() => onDelete(resume.id)}
-                            className="text-red-500 hover:text-red-700 hover:bg-red-50"
-                        >
-                            <Trash2 className="w-4 h-4" />
-                        </Button>
+                        <div className="flex items-center space-x-2">
+                            <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => navigate(`/resume-editor/${resume.id}`)}
+                                className="text-blue-500 hover:text-blue-700 hover:bg-blue-50"
+                            >
+                                <Edit className="w-4 h-4" />
+                            </Button>
+                            <Button
+                                variant="ghost"
+                                size="sm"
+                                onClick={() => onDelete(resume.id)}
+                                className="text-red-500 hover:text-red-700 hover:bg-red-50"
+                            >
+                                <Trash2 className="w-4 h-4" />
+                            </Button>
+                        </div>
                     </CardAction>
                 </div>
             </CardHeader>

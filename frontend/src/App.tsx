@@ -12,6 +12,7 @@ import DashboardOverview from './components/dashboard/DashboardOverview';
 import MyResumes from './pages/MyResumes';
 import Settings from './pages/Settings';
 import HelpAndSupport from './pages/HelpAndSupport';
+import ResumeEditor from './pages/ResumeEditor';
 
 function App() {
 
@@ -34,6 +35,11 @@ function App() {
               <Route path='settings' element={<Settings />} />
               <Route path='help' element={<HelpAndSupport />} />
             </Route>
+            <Route path='/resume-editor/:resumeId' element={
+              <ProtectedRoute>
+                <ResumeEditor />
+              </ProtectedRoute>
+            } />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
 
