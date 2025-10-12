@@ -63,8 +63,15 @@ export const uploadResume = createAsyncThunk<
   'resumeDetails/uploadResume',
   async (uploadData, { rejectWithValue }) => {
     try {
+      // Get user_id from localStorage
+      const userId = localStorage.getItem('userId');
+      if (!userId) {
+        return rejectWithValue('User not authenticated');
+      }
+      
       // Create FormData for file upload
       const formData = new FormData();
+      formData.append('user_id', userId);
       formData.append('resumeText', uploadData.resumeText);
       formData.append('jobTitle', uploadData.jobTitle);
       formData.append('company', uploadData.company);

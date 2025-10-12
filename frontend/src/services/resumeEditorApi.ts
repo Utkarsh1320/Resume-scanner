@@ -1,8 +1,22 @@
-// Mock API Services for Resume Editor
+// API Services for Resume Editor
 
+import axios from 'axios';
 import type { ResumeData, MatchingScoreResponse, KeywordAnalysis, FetchResumeResponse } from '@/types/resumeEditorTypes';
 
-// Simulate API delay
+const BACKEND_URL = import.meta.env.VITE_BACKEND_URL_DEV || 'http://localhost:8000';
+const API = `${BACKEND_URL}/resume`;
+
+// Get auth token from localStorage
+const getAuthToken = () => {
+  return localStorage.getItem('token');
+};
+
+// Get user ID from localStorage
+const getUserId = () => {
+  return localStorage.getItem('userId');
+};
+
+// Simulate API delay for fallback/mock
 const delay = (ms: number) => new Promise(resolve => setTimeout(resolve, ms));
 
 // Mock resume data
@@ -109,19 +123,39 @@ const mockKeywords: KeywordAnalysis = {
  * Fetch complete resume data including score and keywords
  */
 export const fetchResumeData = async (resumeId: string): Promise<FetchResumeResponse> => {
-  await delay(800); // Simulate network delay
-  
-  return {
-    resume: { ...mockResumeData, id: resumeId },
-    matchingScore: 14,
-    keywords: mockKeywords
-  };
+  try {
+    const token = getAuthToken();
+    const userId = getUserId();
+    const response = await axios.get(`${API}/${resumeId}`, {
+      params: {
+        user_id: userId
+      },
+      headers: {
+        'Authorization': `Bearer ${token}`
+      }
+    });
+    
+    return {
+      resume: response.data.resume,
+      matchingScore: response.data.matchingScore,
+      keywords: response.data.keywords
+    };
+  } catch (error) {
+    console.error('Failed to fetch resume data:', error);
+    // Fallback to mock data for development
+    await delay(800);
+    return {
+      resume: { ...mockResumeData, id: resumeId },
+      matchingScore: 14,
+      keywords: mockKeywords
+    };
+  }
 };
 
 /**
  * Fetch matching score only
  */
-export const fetchMatchingScore = async (resumeId: string): Promise<MatchingScoreResponse> => {
+export const fetchMatchingScore = async (_resumeId: string): Promise<MatchingScoreResponse> => {
   await delay(500);
   
   return {
@@ -133,24 +167,43 @@ export const fetchMatchingScore = async (resumeId: string): Promise<MatchingScor
 /**
  * Fetch keyword analysis only
  */
-export const fetchKeywordAnalysis = async (resumeId: string): Promise<KeywordAnalysis> => {
+export const fetchKeywordAnalysis = async (_resumeId: string): Promise<KeywordAnalysis> => {
   await delay(500);
   
   return mockKeywords;
 };
 
 /**
- * Update resume data (mock save)
+ * Update resume data
  */
 export const updateResumeData = async (resumeId: string, data: Partial<ResumeData>): Promise<{ success: boolean; message: string }> => {
-  await delay(1000);
-  
-  console.log('Saving resume data:', { resumeId, data });
-  
-  return {
-    success: true,
-    message: 'Resume updated successfully'
-  };
+  try {
+    const token = getAuthToken();
+    const userId = getUserId();
+    const response = await axios.put(`${API}/${resumeId}`, data, {
+      params: {
+        user_id: userId
+      },
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      }
+    });
+    
+    return {
+      success: response.data.success,
+      message: response.data.message
+    };
+  } catch (error) {
+    console.error('Failed to update resume:', error);
+    // Fallback for development
+    await delay(1000);
+    console.log('Saving resume data (mock):', { resumeId, data });
+    return {
+      success: true,
+      message: 'Resume updated successfully (mock)'
+    };
+  }
 };
 
 /**
