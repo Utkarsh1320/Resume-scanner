@@ -10,6 +10,8 @@ import ProtectedRoute from './components/ProtectedRoute';
 import Dashboard from './pages/dashboard';
 import DashboardOverview from './components/dashboard/DashboardOverview';
 import MyResumes from './pages/MyResumes';
+import Settings from './pages/Settings';
+import HelpAndSupport from './pages/HelpAndSupport';
 
 function App() {
 
@@ -29,6 +31,8 @@ function App() {
             }>
               <Route index element={<DashboardOverview />} />
               <Route path='my-resumes' element={<MyResumes />} />
+              <Route path='settings' element={<Settings />} />
+              <Route path='help' element={<HelpAndSupport />} />
             </Route>
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

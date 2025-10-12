@@ -20,7 +20,7 @@ export function DashboardHeader({ onMenuClick }: DashboardHeaderProps) {
     };
 
     return (
-        <header className="bg-white/80 backdrop-blur-sm border-b border-slate-200 shadow-sm">
+        <header className="bg-white/80 backdrop-blur-sm border-b border-slate-200 shadow-sm flex-shrink-0">
             <div className="flex items-center justify-between px-4 lg:px-6 py-3 lg:py-4">
                 {/* Left Section - Logo & Menu */}
                 <div className="flex items-center space-x-3 lg:space-x-4">

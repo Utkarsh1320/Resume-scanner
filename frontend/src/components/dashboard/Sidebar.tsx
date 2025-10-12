@@ -25,8 +25,8 @@ export function Sidebar({ onClose, onCreateResume }: SidebarProps) {
         }
     };
     return (
-        <aside className="w-full h-full bg-white">
-            <div className="p-4 lg:p-6 h-full overflow-y-auto">
+        <aside className="w-full h-full bg-white flex flex-col">
+            <div className="p-4 lg:p-6 flex-1 overflow-y-auto">
                 {/* Mobile Header */}
                 <div className="flex items-center justify-between mb-6 lg:hidden">
                     <div className="flex items-center space-x-3">
@@ -95,30 +95,34 @@ export function Sidebar({ onClose, onCreateResume }: SidebarProps) {
                                 My Resumes
                             </Button>
                         </Link>
-                        <Button
-                            variant="ghost"
-                            className={`w-full justify-start transition-all duration-200 text-sm lg:text-base ${activeTab === 'settings'
-                                ? 'bg-blue-50 text-blue-700 border-r-2 border-blue-600 font-semibold shadow-sm'
-                                : 'text-slate-700 hover:bg-blue-50 hover:text-blue-700 hover:translate-x-1'
-                                }`}
-                            onClick={() => handleTabClick('settings')}
-                        >
-                            <Settings className={`mr-2 lg:mr-3 h-3 w-3 lg:h-4 lg:w-4 transition-transform duration-200 ${activeTab === 'settings' ? 'text-blue-600 scale-110' : ''
-                                }`} />
-                            Settings
-                        </Button>
-                        <Button
-                            variant="ghost"
-                            className={`w-full justify-start transition-all duration-200 text-sm lg:text-base ${activeTab === 'help'
-                                ? 'bg-blue-50 text-blue-700 border-r-2 border-blue-600 font-semibold shadow-sm'
-                                : 'text-slate-700 hover:bg-blue-50 hover:text-blue-700 hover:translate-x-1'
-                                }`}
-                            onClick={() => handleTabClick('help')}
-                        >
-                            <HelpCircle className={`mr-2 lg:mr-3 h-3 w-3 lg:h-4 lg:w-4 transition-transform duration-200 ${activeTab === 'help' ? 'text-blue-600 scale-110' : ''
-                                }`} />
-                            Help & Support
-                        </Button>
+                        <Link to="/dashboard/settings" className="block">
+                            <Button
+                                variant="ghost"
+                                className={`w-full justify-start transition-all duration-200 text-sm lg:text-base ${activeTab === 'settings'
+                                    ? 'bg-blue-50 text-blue-700 border-r-2 border-blue-600 font-semibold shadow-sm'
+                                    : 'text-slate-700 hover:bg-blue-50 hover:text-blue-700 hover:translate-x-1'
+                                    }`}
+                                onClick={() => handleTabClick('settings')}
+                            >
+                                <Settings className={`mr-2 lg:mr-3 h-3 w-3 lg:h-4 lg:w-4 transition-transform duration-200 ${activeTab === 'settings' ? 'text-blue-600 scale-110' : ''
+                                    }`} />
+                                Settings
+                            </Button>
+                        </Link>
+                        <Link to="/dashboard/help" className="block">
+                            <Button
+                                variant="ghost"
+                                className={`w-full justify-start transition-all duration-200 text-sm lg:text-base ${activeTab === 'help'
+                                    ? 'bg-blue-50 text-blue-700 border-r-2 border-blue-600 font-semibold shadow-sm'
+                                    : 'text-slate-700 hover:bg-blue-50 hover:text-blue-700 hover:translate-x-1'
+                                    }`}
+                                onClick={() => handleTabClick('help')}
+                            >
+                                <HelpCircle className={`mr-2 lg:mr-3 h-3 w-3 lg:h-4 lg:w-4 transition-transform duration-200 ${activeTab === 'help' ? 'text-blue-600 scale-110' : ''
+                                    }`} />
+                                Help & Support
+                            </Button>
+                        </Link>
                     </nav>
                 </div>
 
