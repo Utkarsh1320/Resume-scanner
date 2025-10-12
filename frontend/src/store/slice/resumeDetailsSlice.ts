@@ -24,8 +24,7 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import axios from 'axios';
 import type { 
-  ResumeDetailsState, 
-  ResumeFormData, 
+  ResumeDetailsState,  
   ResumeUploadResponse, 
   ResumeUploadRequest 
 } from '@/types/resumeDetailsTypes';
