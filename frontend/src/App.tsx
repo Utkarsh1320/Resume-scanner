@@ -8,7 +8,7 @@ import Signup from './pages/Signup';
 import EmailVerification from './pages/EmailVerification';
 import ProtectedRoute from './components/ProtectedRoute';
 import Dashboard from './pages/dashboard';
-import DashboardOverview from './pages/DashboardOverview';
+import DashboardOverview from './components/dashboard/DashboardOverview';
 import MyResumes from './pages/MyResumes';
 
 function App() {

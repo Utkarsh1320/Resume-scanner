@@ -1,4 +1,5 @@
-import { useState } from "react"
+import { useEffect } from "react"
+import { useDispatch, useSelector } from "react-redux"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Label } from "@/components/ui/label"
@@ -6,72 +7,100 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { Select, SelectItem, SelectTrigger, SelectValue, SelectContent } from "@/components/ui/select"
 import { X, FileText, Target } from "lucide-react"
+import { type RootState, type AppDispatch } from "@/store/store"
+import {
+    closeModal,
+    updateFormData,
+    resetFormData,
+    clearError,
+    clearSuccess,
+    setResumeFile,
+    setSelectedResume,
+    uploadResume,
+    fetchExistingResumes
+} from "@/store/slice/resumeDetailsSlice"
 
 interface ResumeDetailsUploadModalProps {
     isOpen: boolean;
     onClose: () => void;
 }
-const ResumeList = [
-    { id: 1, name: "Resume 1" },
-    { id: 2, name: "Resume 2" },
-    { id: 3, name: "Resume 3" },
-    { id: 4, name: "Resume 4" }
-];
 
 export function ResumeDetailsUploadModal({ isOpen, onClose }: ResumeDetailsUploadModalProps) {
-    const [isUploading, setIsUploading] = useState(false);
-    const [formData, setFormData] = useState({
-        resumeText: '',
-        jobTitle: '',
-        company: '',
-        jobDescription: '',
-        selectedResume: '',
-        resumeFile: null as File | null
-    });
+    const dispatch = useDispatch<AppDispatch>();
+    const {
+        isModalOpen,
+        isUploading,
+        formData,
+        error,
+        success,
+        existingResumes
+    } = useSelector((state: RootState) => state.resumeDetails);
+
+    // Sync Redux modal state with prop
+    useEffect(() => {
+        if (isOpen && !isModalOpen) {
+            dispatch({ type: 'resumeDetails/openModal' });
+        }
+    }, [isOpen, isModalOpen, dispatch]);
+
+    // Fetch existing resumes when modal opens
+    useEffect(() => {
+        if (isOpen) {
+            dispatch(fetchExistingResumes());
+        }
+    }, [isOpen, dispatch]);
+
+    // Handle successful upload
+    useEffect(() => {
+        if (success) {
+            dispatch(resetFormData());
+            dispatch(clearSuccess());
+            onClose();
+        }
+    }, [success, dispatch, onClose]);
 
     const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
-        setFormData(prev => ({
-            ...prev,
-            [name]: value
-        }));
+        dispatch(updateFormData({ [name]: value }));
     };
 
     const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0] || null;
-        setFormData(prev => ({
-            ...prev,
-            resumeFile: file
-        }));
+        dispatch(setResumeFile(file));
     };
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        setIsUploading(true);
+        dispatch(clearError());
 
-        try {
-            // TODO: Implement API call to upload resume
-            console.log('Form data:', formData);
-
-            // Simulate upload delay
-            await new Promise(resolve => setTimeout(resolve, 2000));
-
-            // Close modal and reset form
-            onClose();
-            setFormData({
-                resumeText: '',
-                jobTitle: '',
-                company: '',
-                jobDescription: '',
-                selectedResume: '',
-                resumeFile: null
-            });
-
-        } catch (error) {
-            console.error('Upload failed:', error);
-        } finally {
-            setIsUploading(false);
+        // Validate form data
+        if (!formData.resumeText && !formData.selectedResume && !formData.resumeFile) {
+            dispatch(updateFormData({ error: 'Please provide resume content, select an existing resume, or upload a file' }));
+            return;
         }
+
+        if (!formData.jobTitle || !formData.company) {
+            dispatch(updateFormData({ error: 'Please fill in job title and company' }));
+            return;
+        }
+
+        // Dispatch upload action
+        dispatch(uploadResume({
+            resumeText: formData.resumeText,
+            jobTitle: formData.jobTitle,
+            company: formData.company,
+            jobDescription: formData.jobDescription,
+            selectedResume: formData.selectedResume,
+            resumeFile: formData.resumeFile || undefined
+        }));
+    };
+
+    const handleClose = () => {
+        dispatch(closeModal());
+        dispatch(resetFormData());
+        dispatch(clearError());
+        dispatch(clearSuccess());
+        onClose();
     };
 
     if (!isOpen) return null;
@@ -86,7 +115,7 @@ export function ResumeDetailsUploadModal({ isOpen, onClose }: ResumeDetailsUploa
                     <Button
                         variant="ghost"
                         size="icon"
-                        onClick={onClose}
+                        onClick={handleClose}
                         className="h-8 w-8 hover:bg-slate-100"
                     >
                         <X className="h-4 w-4" />
@@ -94,6 +123,13 @@ export function ResumeDetailsUploadModal({ isOpen, onClose }: ResumeDetailsUploa
                 </CardHeader>
 
                 <CardContent>
+                    {/* Error Display */}
+                    {error && (
+                        <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-md">
+                            <p className="text-sm text-red-600">{error}</p>
+                        </div>
+                    )}
+
                     <form onSubmit={handleSubmit} className="space-y-8">
                         {/* Main Content - Side by Side Layout */}
                         <div className="flex flex-col lg:flex-row gap-8">
@@ -135,12 +171,12 @@ export function ResumeDetailsUploadModal({ isOpen, onClose }: ResumeDetailsUploa
                                         <Label htmlFor="existingResume" className="text-xs text-slate-600">
                                             Select Existing Resume
                                         </Label>
-                                        <Select value={formData.selectedResume} onValueChange={(value) => setFormData(prev => ({ ...prev, selectedResume: value }))}>
+                                        <Select value={formData.selectedResume} onValueChange={(value) => dispatch(setSelectedResume(value))}>
                                             <SelectTrigger className="w-full border-slate-300 focus:border-blue-500 focus:ring-blue-500">
                                                 <SelectValue placeholder="Choose from existing resumes" />
                                             </SelectTrigger>
                                             <SelectContent>
-                                                {ResumeList.map((resume) => (
+                                                {existingResumes.map((resume) => (
                                                     <SelectItem key={resume.id} value={resume.name}>
                                                         {resume.name}
                                                     </SelectItem>
@@ -241,7 +277,7 @@ export function ResumeDetailsUploadModal({ isOpen, onClose }: ResumeDetailsUploa
                             <Button
                                 type="button"
                                 variant="outline"
-                                onClick={onClose}
+                                onClick={handleClose}
                                 disabled={isUploading}
                                 className="px-6 py-2 hover:bg-slate-50 border-slate-300"
                             >
