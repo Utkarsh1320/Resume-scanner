@@ -76,6 +76,7 @@ async def process_resume_upload(
         "structured_data": structured_resume.model_dump(),
         "matching_score": matching_score,
         "keywords": keywords,
+        "status": "applied",  # Default status for new resumes
         "created_at": datetime.utcnow(),
         "updated_at": datetime.utcnow()
     }
@@ -191,7 +192,7 @@ async def get_user_resumes(user_id: str, limit: int = 50):
             "id": str(resume["_id"]),
             "companyName": resume.get("company", "Unknown"),
             "jobTitle": resume.get("job_title", "Unknown Position"),
-            "status": "in-progress",  # Default status, can be extended
+            "status": resume.get("status", "applied"),  # Default to in-progress if not set
             "createdAt": resume.get("created_at", datetime.utcnow()).isoformat(),
             "updatedAt": resume.get("updated_at", datetime.utcnow()).isoformat(),
             "matchingScore": resume.get("matching_score", 0)

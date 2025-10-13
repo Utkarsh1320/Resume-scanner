@@ -2,12 +2,14 @@ import { configureStore } from "@reduxjs/toolkit"
 import authSlice from '@/store/slice/authSlice';
 import resumeDetailsSlice from '@/store/slice/resumeDetailsSlice';
 import resumeEditorSlice from '@/store/slice/resumeEditorSlice';
+import userResumesSlice from '@/store/slice/userResumesSlice';
 
 export const store = configureStore({
     reducer: {
         auth: authSlice,
         resumeDetails: resumeDetailsSlice,
-        resumeEditor: resumeEditorSlice
+        resumeEditor: resumeEditorSlice,
+        userResumes: userResumesSlice
     },
     middleware: (getDefaultMiddleware) =>
     getDefaultMiddleware({
